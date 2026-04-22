@@ -19,40 +19,56 @@
 ---
 
 ## Objective
-Predict and optimize staffing requirements under varying patient loads and shifts to improve operational efficiency and patient care quality.
+Predict patient inflow and optimize healthcare staffing requirements under varying demand conditions using machine learning forecasting models and simulation-based decision systems.
 
 ---
 
 ## Business Problem
-Healthcare facilities often face challenges in allocating staff efficiently.  
+Healthcare facilities struggle with inefficient staffing due to unpredictable patient demand.
+
 Key questions addressed:
 
-- Which shifts and units are understaffed or overstaffed?  
-- How can predictive scheduling reduce patient wait times and staff fatigue?  
-- Which staffing strategies maximize efficiency while maintaining care quality?
+- How can patient inflow be accurately forecasted?
+- What is the optimal staffing level under varying demand scenarios?
+- How can uncertainty in patient arrivals be modeled for better scheduling decisions?
+- Which staffing strategies minimize bottlenecks and improve operational efficiency?
 
 ---
 
 ## Dataset
-- **Source:** City of Toronto Open Data / simulated staffing datasets  
-- **Key Features:** Staff schedules, patient volumes, shift types, unit allocation, historical absenteeism  
+- **Source:** City of Toronto Open Data (healthcare utilization datasets) + simulated hospital staffing data  
+- **Key Features:**
+  - Patient admissions and visit volumes  
+  - Staff schedules and shift allocations  
+  - Unit-level staffing distribution  
+  - Temporal patterns (daily, weekly, seasonal trends)  
+  - Historical demand variability  
 
 ---
 
 ## Methodology
-- **Predictive Modeling:** Random Forest and Linear Regression to forecast staffing needs  
-- **Scenario Testing:** A/B simulations for staffing interventions under variable patient loads  
-- **Dashboards:** Interactive Plotly Dash dashboards, with optional Tableau exports for management reporting  
+- **Predictive Modeling:**  
+  Linear Regression, Random Forest, and ARIMA for forecasting patient inflow and staffing demand  
+
+- **Scenario Testing:**  
+  Monte Carlo simulation to model uncertainty in patient arrivals and staffing variability  
+
+- **Optimization Logic:**  
+  Constraint-based evaluation of staffing strategies under different demand conditions  
+
+- **Dashboards:**  
+  Interactive Streamlit application for scenario simulation and decision support  
 
 ---
 
 ## Pipeline / Architecture
-SQL → Python Preprocessing → Random Forest + Regression → Scenario Simulation → Dash / Tableau Dashboards → Azure ML Automation
+SQL / CSV → Python Preprocessing → Feature Engineering (Lag, Rolling, Seasonal Stats) → Forecasting Models (Linear Regression, Random Forest, ARIMA) → Monte Carlo Simulation → Scenario Optimization → Streamlit Decision-Support App
+
 
 ---
 
 ## Tech Stack
-Python, Random Forest, Linear Regression, Plotly Dash, Tableau, Azure ML, SQL, Git/GitHub
+Python, Pandas, Scikit-learn, Statsmodels, ARIMA, Monte Carlo Simulation, Streamlit, SQL, Git/GitHub
 
 ---
 
@@ -61,16 +77,18 @@ Python, Random Forest, Linear Regression, Plotly Dash, Tableau, Azure ML, SQL, G
 | Phase | Task | Status | Deliverable |
 |-------|------|--------|-------------|
 | Phase 1 | Data cleaning & EDA | In Progress | Cleaned dataset |
-| Phase 2 | Model development | Pending | Random Forest + Regression models |
-| Phase 3 | Scenario dashboards | Pending | Interactive dashboards |
-| Phase 4 | Automation | Pending | Azure ML pipeline |
+| Phase 2 | Feature engineering | In Progress | Time-series features |
+| Phase 3 | Model development | In Progress | Forecasting models |
+| Phase 4 | Simulation modeling | In Progress | Monte Carlo outputs |
+| Phase 5 | Streamlit deployment | Planned | Interactive dashboard |
 
 ---
 
 ## Deliverables
-- Predictive staffing models  
-- Scenario simulation dashboards  
-- Automated Azure ML pipelines for repeated forecasting  
+- Patient inflow forecasting models  
+- Monte Carlo simulation engine for uncertainty modeling  
+- Staffing optimization framework  
+- Streamlit decision-support application 
 
 ---
 
@@ -81,23 +99,27 @@ Phase 1 – Data Cleaning & Feature Engineering (In Progress)
 
 ## Limitations & Insights
 - **Limitations:**  
-  - Simulated or incomplete patient volume data may limit model accuracy  
-  - External factors (e.g., sudden emergencies) not captured in historical data  
-  - Staffing preferences or union rules may constrain optimization  
+  - Some data is simulated or aggregated, reducing real-world granularity  
+  - External disruptions (emergencies, pandemics) not explicitly modeled  
+  - Staffing constraints (policy, union rules) not fully integrated  
 
 - **Insights:**  
-  - Early patterns suggest high variability in patient load by day of week and unit  
-  - Certain units consistently experience staffing shortages during peak hours  
-  - Predictive scheduling can reduce overstaffing by up to ~15% in simulations  
+  - Strong seasonal and weekly variation in patient inflow  
+  - Peak demand periods are consistently identifiable using time-series features  
+  - Monte Carlo simulation shows high variability in staffing needs during peak loads  
+  - Certain units experience persistent under-staffing during high-demand periods  
+
 
 ---
 
 ## Next Steps
-1. Train and evaluate predictive models  
-2. Integrate interactive dashboards for real-time staffing insights  
-3. Automate scenario simulations and reporting pipelines for reproducibility  
-
+1. Improve ARIMA and Random Forest forecasting accuracy  
+2. Refine Monte Carlo simulation assumptions  
+3. Add constraint-based optimization layer  
+4. Complete Streamlit deployment  
+5. Add dashboard visualization layer for monitoring  
 ---
+
 
 ## 📂 Folder Structure
 
@@ -105,12 +127,11 @@ Phase 1 – Data Cleaning & Feature Engineering (In Progress)
 Healthcare_Workforce_Optimization/
 │
 ├── 📁 data/           # Raw and processed staff and patient datasets
-├── 📁 notebooks/      # Jupyter notebooks for EDA, modeling, and analysis
-├── 📁 scripts/        # Python scripts for preprocessing, modeling, and simulations
+├── 📁 notebooks/      # EDA, modeling, and analysis notebooks
+├── 📁 scripts/        # Feature engineering, forecasting, simulations
 ├── 📁 models/         # Trained predictive models
-├── 📁 dashboard/      # Plotly Dash / Tableau dashboard files
+├── 📁 app/            # Streamlit application
 ├── 📁 diagrams/       # Architecture and workflow diagrams
 ├── README.md          # Project documentation
 └── requirements.txt   # Python environment dependencies
-
 ```
